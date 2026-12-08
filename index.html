@@ -26,7 +26,7 @@ th{background:var(--bg);position:sticky;top:0}tr.tot td{font-weight:700;backgrou
 </main>
 <dialog id="dg"><form method="dialog"><h3>Login Admin</h3><p><input id="un" placeholder="NIK" value="25018461"></p><p><input id="pw" type="password" placeholder="Password"></p><p><button class="p" id="ok" value="x">Login</button> <button>Batal</button></p></form></dialog>
 <script>
-const API='GANTI_DENGAN_URL_WEB_APP';
+const API='https://script.google.com/macros/s/AKfycbxwQWP8yRh96Yi6ECOXqk7yTOuQDPE6WhN52KJhyeLtkLRWriqqpWJc33MAawtLWzjh/exec';
 const MET=['Amount','iPhone','iPad','Apple Watch','Mac','AirPods','Accy','Telkomsel','XL','Indosat','Qoala'],LOBS=MET.slice(1,6);
 const $=s=>document.querySelector(s),rp=x=>Math.round(x||0).toLocaleString('id-ID'),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
 let D={L:[],M:[],S:[],staff:[]},T={},tok='';
