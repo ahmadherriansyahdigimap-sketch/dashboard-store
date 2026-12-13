@@ -1,22 +1,26 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard Store</title>
 <style>
-:root{--bg:#f5f6f8;--c:#fff;--t:#1c1e21;--m:#666;--b:#dde0e4;--a:#0a6cff;--g:#d9f2e0;--r:#fde0e0}
-@media(prefers-color-scheme:dark){:root{--bg:#15171a;--c:#202327;--t:#eceef0;--m:#9aa0a6;--b:#363a40;--a:#5b9dff;--g:#1f4a2c;--r:#5a2323}}
-body{margin:0;font:13px Arial,sans-serif;background:var(--bg);color:var(--t)}
-header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
-h1{font-size:16px;margin:0 auto 0 0}main{padding:12px 14px}
-button,select,input{font:inherit;padding:5px 8px;border:1px solid var(--b);border-radius:6px;background:var(--c);color:var(--t)}
-button{cursor:pointer}button.on,button.p{background:var(--a);color:#fff;border-color:var(--a)}
-.f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.card{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:10px;margin-bottom:12px}
-h3{margin:0 0 8px;font-size:14px}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}
-th,td{padding:5px 8px;border-bottom:1px solid var(--b);text-align:right;white-space:nowrap}th:first-child,td:first-child,td.l,th.l{text-align:left}
-th{background:var(--bg);position:sticky;top:0}tr.tot td{font-weight:700;background:var(--bg)}tr.k{cursor:pointer}tr.k:hover{background:var(--bg)}
+:root{--t:#14161a;--m:#5d6470;--gl:rgba(255,255,255,.42);--gb:rgba(255,255,255,.65);--hd:rgba(255,255,255,.35);--a:#007aff;--g:rgba(52,199,89,.25);--r:rgba(255,59,48,.22);--sh:0 8px 32px rgba(31,38,135,.15)}
+@media(prefers-color-scheme:dark){:root{--t:#f2f4f7;--m:#a6adb8;--gl:rgba(40,44,58,.45);--gb:rgba(255,255,255,.16);--hd:rgba(255,255,255,.07);--sh:0 8px 32px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--t);min-height:100vh;background:radial-gradient(at 15% 10%,#8ec5ff 0,transparent 45%),radial-gradient(at 85% 15%,#ffb3d9 0,transparent 40%),radial-gradient(at 60% 90%,#b9f0d0 0,transparent 45%),#dfe7f5;background-attachment:fixed}
+@media(prefers-color-scheme:dark){body{background:radial-gradient(at 15% 10%,#1d3a7a 0,transparent 45%),radial-gradient(at 85% 15%,#5a1f55 0,transparent 40%),radial-gradient(at 60% 90%,#0f4a3a 0,transparent 45%),#0d0f14;background-attachment:fixed}}
+.gl,header,.card,dialog,button,select,input{background:var(--gl);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--gb);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.5)}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px;padding:8px 14px;border-radius:24px;position:sticky;top:10px;z-index:5}
+h1{font-size:16px;margin:0 auto 0 0}main{padding:4px 10px 24px}
+button,select,input{font:inherit;color:var(--t);padding:7px 14px;border-radius:999px}button{cursor:pointer}button.on,button.p{background:var(--a);color:#fff;border-color:rgba(255,255,255,.4)}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.card{border-radius:24px;padding:14px;margin-bottom:14px}
+h3{margin:0 0 10px;font-size:14px}.sc{overflow-x:auto;border-radius:14px}table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--gb);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{background:var(--hd);position:sticky;top:0;font-weight:600}tr.tot td{font-weight:700;background:var(--hd)}tr.k{cursor:pointer}tr.k:hover{background:var(--hd)}
 .g{background:var(--g)}.r{background:var(--r)}.u{color:#1a9a3c}.d{color:#d33}.m{color:var(--m)}.hide{display:none}
+dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dialog::backdrop{background:rgba(0,0,0,.15);backdrop-filter:blur(8px)}
+#lo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center}#lo .card{width:min(340px,90vw);text-align:center}#lo select,#lo input,#lo button{width:100%;margin:5px 0}
 </style></head><body>
 <header><h1>📊 Dashboard Store</h1><span id="st" class="m"></span>
 <button id="tS" class="on">Penjualan</button><button id="tM">Merchandise</button><button id="tK">Stock</button><button id="tA" class="hide">Admin</button>
-<button class="p" id="run">⟳ Run / Sync</button><button id="lg">🔒 Admin</button></header>
+<button class="p" id="run">⟳ Run / Sync</button><span id="me" class="m"></span><button id="lo2">Keluar</button></header>
+<div id="lo"><div class="card"><h3 style="font-size:18px">📊 Dashboard Store</h3><p class="m">Pilih nama, lalu masukkan NIK sebagai password</p><select id="ln"></select><input id="lp" type="password" placeholder="NIK" inputmode="numeric"><button class="p" id="lb">Masuk</button><div id="lm" class="m"></div></div></div>
 <main>
 <section id="vS"><div class="f"><select id="fm"></select><select id="fw"><option value="all">Semua minggu (bulanan)</option><option>W1</option><option>W2</option><option>W3</option><option>W4</option></select>
 <select id="fs"></select><select id="fl"><option value="">Semua LOB</option></select><select id="ft"><option value="">Semua tipe</option></select></div><div id="oS"></div></section>
@@ -24,9 +28,9 @@ th{background:var(--bg);position:sticky;top:0}tr.tot td{font-weight:700;backgrou
 <section id="vK" class="hide"><div class="f"><input id="sq" placeholder="Cari artikel / nama produk" size="30"><select id="sd"><option value="a">Available (non-demo)</option><option value="d">Demo (-D)</option></select><select id="sl"><option>L001</option><option value="">Semua lokasi</option><option>L002</option></select></div><div id="oK"></div></section>
 <section id="vA" class="hide"><div id="oA"></div></section>
 </main>
-<dialog id="dg"><form method="dialog"><h3>Login Admin</h3><p><input id="un" placeholder="NIK" value="25018461"></p><p><input id="pw" type="password" placeholder="Password"></p><p><button class="p" id="ok" value="x">Login</button> <button>Batal</button></p></form></dialog>
+
 <script>
-const API='https://script.google.com/macros/s/AKfycbxwQWP8yRh96Yi6ECOXqk7yTOuQDPE6WhN52KJhyeLtkLRWriqqpWJc33MAawtLWzjh/exec';
+const API='GANTI_DENGAN_URL_WEB_APP';
 const MET=['Amount','iPhone','iPad','Apple Watch','Mac','AirPods','Accy','Telkomsel','XL','Indosat','Qoala'],LOBS=MET.slice(1,6);
 const $=s=>document.querySelector(s),rp=x=>Math.round(x||0).toLocaleString('id-ID'),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
 let D={L:[],M:[],S:[],staff:[]},T={},tok='';
@@ -38,7 +42,7 @@ function cls(sku,N){N=N.toUpperCase();const p=sku.slice(0,3);if(VP[p])return VP[
  return'Accy'}
 function typ(m,N){N=N.toUpperCase();if(m==='iPhone'||m==='iPad')return N.replace(/\s*\d+(GB|TB).*$/,'');if(m==='Apple Watch')return N.split(' ').slice(0,3).join(' ');if(m==='Mac')return N.split(' ').slice(0,2).join(' ');return N.replace(/\(.*\)/,'').trim()}
 const iso=s=>{const[a,b,c]=s.split('-');return{ym:c+'-'+b,day:+a,w:'W'+Math.min(4,Math.ceil(a/7))}};
-function parse(R){const sp=R.sp,L=[];D.staff=sp.slice(1).filter(r=>r[5]).map(r=>({name:r[4],nik:String(r[5]),st:r[6]}));let d,s;
+function parse(R){const sp=R.sp,L=[];D.staff=sp.slice(1).filter(r=>r[5]).map(r=>({name:(R.names||{})[String(r[5])]||r[4],nik:String(r[5]),st:r[6]}));let d,s;
  for(let i=0;i<sp.length;i++){const a=sp[i][0];if(typeof a!=='string')continue;const t=a.trim();
   if(/^\d\d-\d\d-\d{4}$/.test(t)){d=t;continue}const m=t.match(/^(\d+) \/ /);if(m){s=m[1];continue}
   if(/^(Total|Grand|Page)/.test(t)||!sp[i][1]||!s||!d)continue;let j=i+1;
@@ -47,7 +51,7 @@ function parse(R){const sp=R.sp,L=[];D.staff=sp.slice(1).filter(r=>r[5]).map(r=>
  D.L=L;D.M=[];for(const r of R.mr){if(typeof r[4]!=='string'||!/^\d\d-\d\d-\d{4}$/.test(r[4]))continue;const[sku,...n]=String(r[5]).split(' / '),name=n.join(' / '),k=cls(sku,name),N=name.toUpperCase(),c=(N.match(/\d+(GB|TB)/)||[''])[0];
   D.M.push({...iso(r[4]),m:k,cat:r[3],type:typ(k,name),cap:c,col:c?N.split(c)[1].trim():'',name,q:num(r[6]),a:num(r[8])})}
  const S={};for(const r of R.st.slice(2)){if(!r[4]||!String(r[4]).includes(' / ')||!r[9])continue;const[sku,...n]=String(r[4]).split(' / '),k=sku+'|'+r[9];
-  const o=S[k]||(S[k]={sku,name:n.join(' / '),grp:r[2],price:num(r[6]),loc:r[9],q:0,a:0});o.q+=num(r[7]);o.a+=num(r[8])}
+  const o=S[k]||(S[k]={sku,name:n.join(' / '),grp:r[2],cat:r[3],price:num(r[6]),loc:r[9],q:0,a:0});o.q+=num(r[7]);o.a+=num(r[8])}
  D.S=Object.values(S)}
 const tg=(sc,per,m)=>((T[sc+'|'+per]||{})[m])||0;
 function agg(L){const a={amt:0,qty:0,v:{},tx:new Set()};MET.forEach(m=>a.v[m]=0);
@@ -73,37 +77,43 @@ function sales(){const ym=$('#fm').value,w=$('#fw').value,sf=$('#fs').value,lb=$
   row(['TOTAL TOKO',...days.map(d=>rp(L.filter(l=>l.day===d).reduce((a,l)=>a+l.amt,0))),rp(tot.amt)],'class="tot"')])+'</div>';
  $('#oS').innerHTML=h}
 function pick(n){$('#fs').value=n;sales()}
-function merch(){const g=$('#mg').value,k=$('#mk').value,l=$('#ml').value,M=D.M.filter(x=>l==='Aksesoris'?x.m==='Accy':x.m===l);
+function merch(){const g=$('#mg').value,k=$('#mk').value,l=$('#ml').value,M=D.M.filter(x=>l==='All'?(LOBS.includes(x.m)||x.m==='Accy'):l==='Aksesoris'?x.m==='Accy':x.m===l);
  const pk=x=>g==='m'?x.ym:x.ym+' '+x.w,ps=[...new Set(M.map(pk))].sort(),R={};
- M.forEach(x=>{const key=l==='Aksesoris'?x.cat:[x.type,x.cap,x.col].filter(Boolean).join(' · ');(R[key]=R[key]||{})[pk(x)]=(R[key][pk(x)]||0)+(k==='q'?x.q:x.a)});
+ M.forEach(x=>{const key=l==='All'?(x.m==='Accy'?'Aksesoris':x.m==='Mac'?'MacBook':x.m):l==='Aksesoris'?x.cat:[x.type,x.cap,x.col].filter(Boolean).join(' · ');(R[key]=R[key]||{})[pk(x)]=(R[key][pk(x)]||0)+(k==='q'?x.q:x.a)});
  const f=v=>k==='q'?v:rp(v),tot=ps.map(p=>Object.values(R).reduce((a,r)=>a+(r[p]||0),0));
  const cell=(r,i)=>{const v=r[ps[i]]||0,p=i?(r[ps[i-1]]||0):null,d=p===null||!p?'':v>p?' <span class="u">▲</span>':v<p?' <span class="d">▼</span>':' <span class="m">▬</span>';return f(v)+d};
- $('#oM').innerHTML='<div class="card"><h3>Tren '+l+' ('+(k==='q'?'Qty':'Amount')+') ▲ naik ▼ turun vs periode sebelumnya</h3>'+tb([l==='Aksesoris'?'Kategori':'Tipe · Kapasitas · Warna',...ps,'Total'],
+ $('#oM').innerHTML='<div class="card"><h3>Tren '+l+' ('+(k==='q'?'Qty':'Amount')+') ▲ naik ▼ turun vs periode sebelumnya</h3>'+tb([l==='All'?'LOB':l==='Aksesoris'?'Kategori':'Tipe · Kapasitas · Warna',...ps,'Total'],
   [...Object.entries(R).sort((a,b)=>Object.values(b[1]).reduce((x,y)=>x+y,0)-Object.values(a[1]).reduce((x,y)=>x+y,0)).map(([n,r])=>row([n,...ps.map((p,i)=>cell(r,i)),f(Object.values(r).reduce((a,b)=>a+b,0))])),
   row(['TOTAL',...ps.map((p,i)=>cell(Object.fromEntries(ps.map((q,j)=>[q,tot[j]])),i)),f(tot.reduce((a,b)=>a+b,0))],'class="tot"')])+'</div>'}
 function stock(){const q=$('#sq').value.toLowerCase(),dm=$('#sd').value==='d',lc=$('#sl').value;
- const R=D.S.filter(x=>(/-D$/i.test(x.sku)===dm)&&(!lc||x.loc===lc)&&(x.sku+' '+x.name).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
- $('#oK').innerHTML='<div class="card"><h3>'+(dm?'Stock Demo (-D)':'Stock Available')+' — '+R.length+' artikel · Qty '+R.reduce((a,x)=>a+x.q,0)+' · Rp '+rp(R.reduce((a,x)=>a+x.a,0))+'</h3>'+tb(['Artikel','Nama Produk','Group','Lokasi','Harga','Qty','Total'],R.slice(0,800).map(x=>row([x.sku,x.name,x.grp,x.loc,rp(x.price),x.q,rp(x.a)])))+'</div>'}
+ const un=x=>x.grp==='DEVICES'||(x.grp==='DEMO'&&['PHONE','TABLETS','LAPTOPS','DESKTOP','WATCH'].includes(x.cat))||/^AIRPODS/i.test(x.name);
+ const R=D.S.filter(x=>un(x)&&(/-D$/i.test(x.sku)===dm)&&(!lc||x.loc===lc)&&(x.sku+' '+x.name).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ $('#oK').innerHTML='<div class="card"><h3>'+(dm?'Stock Demo (-D) — unit saja':'Stock Available — unit saja')+' — '+R.length+' artikel · Qty '+R.reduce((a,x)=>a+x.q,0)+' · Rp '+rp(R.reduce((a,x)=>a+x.a,0))+'</h3>'+tb(['Artikel','Nama Produk','Group','Lokasi','Harga','Qty','Total'],R.slice(0,800).map(x=>row([x.sku,x.name,x.grp,x.loc,rp(x.price),x.q,rp(x.a)])))+'</div>'}
 function admin(){const sc=$('#as')?$('#as').value:'STORE',pr=$('#ap')?$('#ap').value:'M',c=T[sc+'|'+pr]||{};
  $('#oA').innerHTML='<div class="card"><h3>Setting Target</h3><div class="f"><select id="as" onchange="admin()"><option value="STORE">TOKO</option>'+D.staff.filter(s=>s.st!=='Admin').map(s=>`<option value="${s.nik}">${s.name}</option>`).join('')+'</select><select id="ap" onchange="admin()"><option value="D">Harian</option><option value="W">Mingguan</option><option value="M">Bulanan</option></select></div>'+
- tb(['Metrik','Target'],MET.map(m=>row([m+(m==='Amount'||m==='Accy'?' (Rp)':' (unit)'),`<input class="ti" data-m="${m}" type="number" value="${c[m]||''}">`])))+'<p><button class="p" onclick="saveT()">Simpan Target</button> <span id="am"></span></p></div><div class="card"><h3>Ganti Password</h3><input id="np" type="password" placeholder="Password baru (min 4)"> <button onclick="chpw()">Simpan</button></div>';
+ tb(['Metrik','Target'],MET.map(m=>row([m+(m==='Amount'||m==='Accy'?' (Rp)':' (unit)'),`<input class="ti" data-m="${m}" type="number" value="${c[m]||''}">`])))+'<p><button class="p" onclick="saveT()">Simpan Target</button> <span id="am"></span></p></div><div class="card"><h3>Nama Staff</h3>'+tb(['NIK','Nama'],D.staff.map(x=>row([x.nik,`<input class="ni" data-n="${x.nik}" value="${x.name}">`])))+'<p><button class="p" onclick="saveN()">Simpan Nama</button> <span id="an"></span></p></div';
  $('#as').value=sc;$('#ap').value=pr}
 async function post(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,token:tok})});return r.json()}
 async function saveT(){const k=$('#as').value+'|'+$('#ap').value,o={};document.querySelectorAll('.ti').forEach(i=>o[i.dataset.m]=+i.value||0);T[k]=o;const r=await post({a:'saveT',targets:T});$('#am').textContent=r.ok?'✔ Tersimpan':r.msg;sales()}
-async function chpw(){const r=await post({a:'chpw',pw:$('#np').value});alert(r.ok?'Password diganti':(r.msg||'Min 4 karakter'))}
-async function load(){$('#st').textContent='Memuat...';try{const R=await(await fetch(API)).json();parse(R);T=R.targets||{};
+async function saveN(){const o={};document.querySelectorAll('.ni').forEach(i=>o[i.dataset.n]=i.value.trim());const r=await post({a:'saveN',names:o});$('#an').textContent=r.ok?'✔ Tersimpan':r.msg;if(r.ok)load()}
+async function load(){$('#st').textContent='Memuat...';try{const R=await(await fetch(API)).json();parse(R);T=R.targets||{};D.staff.forEach(x=>x.name=(R.names||{})[x.nik]||x.name);
   const ms=[...new Set(D.L.map(l=>l.ym))].sort().reverse(),sv=[$('#fm').value,$('#fs').value];
   $('#fm').innerHTML=ms.map(m=>`<option>${m}</option>`).join('');$('#fs').innerHTML='<option value="">Semua staff</option>'+D.staff.filter(s=>s.st!=='Admin').map(s=>`<option value="${s.nik}">${s.name}</option>`).join('');
   if(sv[0])$('#fm').value=sv[0];$('#fs').value=sv[1]||'';
   $('#fl').innerHTML='<option value="">Semua LOB</option>'+[...LOBS,'Accy','Telkomsel','XL','Indosat','Qoala'].map(m=>`<option>${m}</option>`).join('');
-  $('#ml').innerHTML=[...LOBS,'Aksesoris'].map(m=>`<option>${m}</option>`).join('');
+  $('#ml').innerHTML='<option>All</option>'+[...LOBS,'Aksesoris'].map(m=>`<option value="${m}">${m==='Mac'?'MacBook':m}</option>`).join('');
   sales();merch();stock();if(tok)admin();$('#st').textContent='Update: '+new Date().toLocaleTimeString('id-ID')}catch(e){$('#st').textContent='Gagal memuat — cek URL API'}}
 function tab(x){['S','M','K','A'].forEach(k=>{$('#v'+k).classList.toggle('hide',k!==x);$('#t'+k).classList.toggle('on',k===x)})}
 ['S','M','K','A'].forEach(k=>$('#t'+k).onclick=()=>tab(k));
 $('#fl').onchange=()=>{const lb=$('#fl').value;$('#ft').innerHTML='<option value="">Semua tipe</option>'+[...new Set(D.L.filter(l=>l.m===lb).map(l=>l.type))].sort().map(t=>`<option>${t}</option>`).join('');sales()};
 ['fm','fw','fs','ft'].forEach(i=>$('#'+i).onchange=sales);['mg','mk','ml'].forEach(i=>$('#'+i).onchange=merch);['sq','sd','sl'].forEach(i=>$('#'+i).oninput=stock);
-$('#run').onclick=load;$('#lg').onclick=()=>$('#dg').showModal();
-$('#ok').onclick=async e=>{e.preventDefault();const r=await(await fetch(API,{method:'POST',body:JSON.stringify({a:'login',nik:$('#un').value,pw:$('#pw').value})})).json();
- if(r.ok){tok=r.token;$('#dg').close();$('#tA').classList.remove('hide');$('#lg').textContent='🔓 Admin aktif';admin();tab('A')}else alert(r.msg)};
-load();setInterval(load,300000);
+$('#run').onclick=load;
+function enter(u){$('#lo').classList.add('hide');$('#me').textContent='👤 '+u.name+(u.st==='Admin'?' (Admin)':'');if(u.st==='Admin'){$('#tA').classList.remove('hide');admin()}else $('#tA').classList.add('hide');tab('S')}
+function lobby(){$('#ln').innerHTML=D.staff.map(s=>`<option value="${s.nik}">${s.name}${s.st==='Admin'?' (Admin)':''}</option>`).join('')}
+$('#lb').onclick=async()=>{const u=D.staff.find(s=>s.nik===$('#ln').value),p=$('#lp').value.trim();$('#lm').textContent='';
+ if(!u||p!==u.nik){$('#lm').textContent='NIK salah';return}
+ if(u.st==='Admin'){const r=await(await fetch(API,{method:'POST',body:JSON.stringify({a:'login',nik:u.nik,pw:p})})).json();if(!r.ok){$('#lm').textContent=r.msg;return}tok=r.token}
+ sessionStorage.u=u.nik;sessionStorage.t=tok;enter(u)};
+$('#lo2').onclick=()=>{sessionStorage.clear();location.reload()};
+load().then(()=>{lobby();const u=D.staff.find(s=>s.nik===sessionStorage.u);if(u){tok=sessionStorage.t||'';enter(u)}});setInterval(load,300000);
 </script></body></html>
