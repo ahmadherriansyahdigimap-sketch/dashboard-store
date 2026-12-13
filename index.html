@@ -13,14 +13,14 @@ button,select,input{font:inherit;color:var(--t);padding:7px 14px;border-radius:9
 h3{margin:0 0 10px;font-size:14px}.sc{overflow-x:auto;border-radius:14px}table{border-collapse:collapse;width:100%}
 th,td{padding:7px 10px;border-bottom:1px solid var(--gb);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 th{background:var(--hd);position:sticky;top:0;font-weight:600}tr.tot td{font-weight:700;background:var(--hd)}tr.k{cursor:pointer}tr.k:hover{background:var(--hd)}
-.g{background:var(--g)}.r{background:var(--r)}.u{color:#1a9a3c}.d{color:#d33}.m{color:var(--m)}.hide{display:none}
+.g{background:var(--g)}.r{background:var(--r)}.u{color:#1a9a3c}.d{color:#d33}.m{color:var(--m)}.hide{display:none!important}body.lock header,body.lock main{display:none}body.lock #lo{background:inherit}
 dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dialog::backdrop{background:rgba(0,0,0,.15);backdrop-filter:blur(8px)}
 #lo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center}#lo .card{width:min(340px,90vw);text-align:center}#lo select,#lo input,#lo button{width:100%;margin:5px 0}
-</style></head><body>
+</style></head><body class="lock">
 <header><h1>📊 Dashboard Store</h1><span id="st" class="m"></span>
 <button id="tS" class="on">Penjualan</button><button id="tM">Merchandise</button><button id="tK">Stock</button><button id="tA" class="hide">Admin</button>
 <button class="p" id="run">⟳ Run / Sync</button><span id="me" class="m"></span><button id="lo2">Keluar</button></header>
-<div id="lo"><div class="card"><h3 style="font-size:18px">📊 Dashboard Store</h3><p class="m">Pilih nama, lalu masukkan NIK sebagai password</p><select id="ln"></select><input id="lp" type="password" placeholder="NIK" inputmode="numeric"><button class="p" id="lb">Masuk</button><button id="lr">⟳ Muat ulang data</button><input id="lu" placeholder="Tempel URL Web App (…/exec)"><button id="lsv">Simpan URL</button><div id="ls" class="m">Memuat data...</div><div id="lm" class="m"></div></div></div>
+<div id="lo"><div class="card"><h3 style="font-size:18px">📊 Dashboard Store</h3><p class="m">Pilih nama, lalu masukkan NIK sebagai password</p><select id="ln"></select><input id="lp" type="password" placeholder="NIK" inputmode="numeric"><button class="p" id="lb">Masuk</button><div id="lx" class="hide"><button id="lr">⟳ Muat ulang data</button><input id="lu" placeholder="Tempel URL Web App (…/exec)"><button id="lsv">Simpan URL</button><div id="ls" class="m"></div></div><div id="lm" class="m"></div></div></div>
 <main>
 <section id="vS"><div class="f"><select id="fm"></select><select id="fw"><option value="all">Semua minggu (bulanan)</option><option>W1</option><option>W2</option><option>W3</option><option>W4</option></select>
 <select id="fs"></select><select id="fl"><option value="">Semua LOB</option></select><select id="ft"><option value="">Semua tipe</option></select></div><div id="oS"></div></section>
@@ -30,7 +30,7 @@ dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dial
 </main>
 
 <script>
-const API=localStorage.api||'https://script.google.com/macros/s/AKfycbxwQWP8yRh96Yi6ECOXqk7yTOuQDPE6WhN52KJhyeLtkLRWriqqpWJc33MAawtLWzjh/exec';
+const API=localStorage.api||'GANTI_DENGAN_URL_WEB_APP';
 const MET=['Amount','iPhone','iPad','Apple Watch','Mac','AirPods','Accy','Telkomsel','XL','Indosat','Qoala'],LOBS=MET.slice(1,6);
 const $=s=>document.querySelector(s),rp=x=>Math.round(x||0).toLocaleString('id-ID'),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
 let D={L:[],M:[],S:[],staff:[]},T={},tok='';
@@ -96,19 +96,19 @@ function admin(){const sc=$('#as')?$('#as').value:'STORE',pr=$('#ap')?$('#ap').v
 async function post(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,token:tok})});return r.json()}
 async function saveT(){const k=$('#as').value+'|'+$('#ap').value,o={};document.querySelectorAll('.ti').forEach(i=>o[i.dataset.m]=+i.value||0);T[k]=o;const r=await post({a:'saveT',targets:T});$('#am').textContent=r.ok?'✔ Tersimpan':r.msg;sales()}
 async function saveN(){const o={};document.querySelectorAll('.ni').forEach(i=>o[i.dataset.n]=i.value.trim());const r=await post({a:'saveN',names:o});$('#an').textContent=r.ok?'✔ Tersimpan':r.msg;if(r.ok)load()}
-async function load(){$('#st').textContent='Memuat...';if(API.startsWith('GANTI')){$('#ls').textContent='URL Web App belum diisi di index.html (ganti GANTI_DENGAN_URL_WEB_APP).';return}try{const R=await(await fetch(API)).json();parse(R);T=R.targets||{};if(!D.staff.length)throw new Error('daftar staff kosong (kolom E-G RAW SalesPerson)');lobby();$('#ls').textContent='';D.staff.forEach(x=>x.name=(R.names||{})[x.nik]||x.name);
+async function load(){$('#st').textContent='Memuat...';if(API.startsWith('GANTI')){$('#lx').classList.remove('hide');$('#ls').textContent='URL Web App belum diisi di index.html (ganti GANTI_DENGAN_URL_WEB_APP).';return}try{const R=await(await fetch(API)).json();parse(R);T=R.targets||{};if(!D.staff.length)throw new Error('daftar staff kosong (kolom E-G RAW SalesPerson)');lobby();$('#ls').textContent='';$('#lx').classList.add('hide');D.staff.forEach(x=>x.name=(R.names||{})[x.nik]||x.name);
   const ms=[...new Set(D.L.map(l=>l.ym))].sort().reverse(),sv=[$('#fm').value,$('#fs').value];
   $('#fm').innerHTML=ms.map(m=>`<option>${m}</option>`).join('');$('#fs').innerHTML='<option value="">Semua staff</option>'+D.staff.map(s=>`<option value="${s.nik}">${s.name}</option>`).join('');
   if(sv[0])$('#fm').value=sv[0];$('#fs').value=sv[1]||'';
   $('#fl').innerHTML='<option value="">Semua LOB</option>'+[...LOBS,'Accy','Telkomsel','XL','Indosat','Qoala'].map(m=>`<option>${m}</option>`).join('');
   $('#ml').innerHTML='<option>All</option>'+[...LOBS,'Aksesoris'].map(m=>`<option value="${m}">${m==='Mac'?'MacBook':m}</option>`).join('');
-  sales();merch();stock();if(tok)admin();$('#st').textContent='Update: '+new Date().toLocaleTimeString('id-ID')}catch(e){$('#st').textContent='Gagal memuat';$('#ls').textContent='Gagal memuat data: '+e.message+'. Cek URL Web App (/exec), akses "Anyone", lalu klik Muat ulang.'}}
+  sales();merch();stock();if(tok)admin();$('#st').textContent='Update: '+new Date().toLocaleTimeString('id-ID')}catch(e){$('#lx').classList.remove('hide');$('#st').textContent='Gagal memuat';$('#ls').textContent='Gagal memuat data: '+e.message+'. Cek URL Web App (/exec), akses "Anyone", lalu klik Muat ulang.'}}
 function tab(x){['S','M','K','A'].forEach(k=>{$('#v'+k).classList.toggle('hide',k!==x);$('#t'+k).classList.toggle('on',k===x)})}
 ['S','M','K','A'].forEach(k=>$('#t'+k).onclick=()=>tab(k));
 $('#fl').onchange=()=>{const lb=$('#fl').value;$('#ft').innerHTML='<option value="">Semua tipe</option>'+[...new Set(D.L.filter(l=>l.m===lb).map(l=>l.type))].sort().map(t=>`<option>${t}</option>`).join('');sales()};
 ['fm','fw','fs','ft'].forEach(i=>$('#'+i).onchange=sales);['mg','mk','ml'].forEach(i=>$('#'+i).onchange=merch);['sq','sd','sl'].forEach(i=>$('#'+i).oninput=stock);
 $('#run').onclick=load;
-function enter(u){$('#lo').classList.add('hide');$('#me').textContent='👤 '+u.name+(u.st==='Admin'?' (Admin)':'');if(u.st==='Admin'){$('#tA').classList.remove('hide');admin()}else $('#tA').classList.add('hide');tab('S')}
+function enter(u){document.body.classList.remove('lock');$('#lo').classList.add('hide');$('#me').textContent='👤 '+u.name+(u.st==='Admin'?' (Admin)':'');if(u.st==='Admin'){$('#tA').classList.remove('hide');admin()}else $('#tA').classList.add('hide');tab('S')}
 function lobby(){const v=$('#ln').value;$('#ln').innerHTML=D.staff.map(s=>`<option value="${s.nik}">${s.name}${s.st==='Admin'?' (Admin)':''}</option>`).join('');if(v)$('#ln').value=v}
 $('#lsv').onclick=()=>{localStorage.api=$('#lu').value.trim();location.reload()};$('#lr').onclick=()=>{$('#ls').textContent='Memuat data...';load()};
 $('#lb').onclick=async()=>{const u=D.staff.find(s=>s.nik===$('#ln').value),p=$('#lp').value.trim();$('#lm').textContent='';
