@@ -30,7 +30,7 @@ dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dial
 </main>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxwQWP8yRh96Yi6ECOXqk7yTOuQDPE6WhN52KJhyeLtkLRWriqqpWJc33MAawtLWzjh/exec';
+const API='GANTI_DENGAN_URL_WEB_APP';
 const MET=['Amount','iPhone','iPad','Apple Watch','Mac','AirPods','Accy','Telkomsel','XL','Indosat','Qoala'],LOBS=MET.slice(1,6);
 const $=s=>document.querySelector(s),rp=x=>Math.round(x||0).toLocaleString('id-ID'),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
 let D={L:[],M:[],S:[],staff:[]},T={},tok='';
@@ -62,11 +62,11 @@ const row=(c,x='')=>`<tr ${x}>${c.map(v=>`<td>${v}</td>`).join('')}</tr>`;
 const pcc=(a,b)=>b>0?(a/b>=1?'g':a/b<.5?'r':''):'';
 const nm=n=>(D.staff.find(s=>s.nik===n)||{name:'Lainnya (Online/SPV)'}).name;
 function sales(){const ym=$('#fm').value,w=$('#fw').value,sf=$('#fs').value,lb=$('#fl').value,ty=$('#ft').value,per=w==='all'?'M':'W';
- const L=D.L.filter(l=>l.ym===ym&&(w==='all'||l.w===w)),stf=D.staff.filter(s=>s.st!=='Admin'),ids=stf.map(s=>s.nik);let h='';
+ const L=D.L.filter(l=>l.ym===ym&&(w==='all'||l.w===w)),stf=D.staff,ids=stf.map(s=>s.nik);let h='';
  const tot=agg(L),ts=tg('STORE',per,'Amount');
  h+='<div class="card"><h3>Penjualan Toko ('+ym+' '+(w==='all'?'bulanan':w)+') — klik baris untuk detail staff</h3>'+tb(['Staff','Amount','Target','% Ach','Trx','UPT','ATV'],
   [...stf.map(s=>{const a=agg(L.filter(l=>l.nik===s.nik)),t=tg(s.nik,per,'Amount');return row([s.name,rp(a.amt),rp(t),pc(a.amt,t),a.tx.size,a.upt.toFixed(2),rp(a.atv)],`class="k" onclick="pick('${s.nik}')"`)}),
-  (x=>row(['Lainnya (SPV/Online)',rp(x.amt),'','',x.tx.size,x.upt.toFixed(2),rp(x.atv)]))(agg(L.filter(l=>!ids.includes(l.nik)))),
+  (x=>row(['Lainnya (Online)',rp(x.amt),'','',x.tx.size,x.upt.toFixed(2),rp(x.atv)]))(agg(L.filter(l=>!ids.includes(l.nik)))),
   row(['TOTAL TOKO',rp(tot.amt),rp(ts),pc(tot.amt,ts),tot.tx.size,tot.upt.toFixed(2),rp(tot.atv)],'class="tot"')])+'</div>';
  if(sf){const sl=L.filter(l=>l.nik===sf),a=agg(sl);h+=`<div class="card"><h3>${nm(sf)} vs Target (${per==='M'?'bulanan':'mingguan'}) — UPT ${a.upt.toFixed(2)} · ATV ${rp(a.atv)}</h3>`+
   tb(['Metrik','Aktual','Target','% Ach'],MET.map(m=>{const t=tg(sf,per,m);return row([m+(m==='Amount'||m==='Accy'?' (Rp)':' (unit)'),rp(a.v[m]),rp(t),pc(a.v[m],t)],'class="'+pcc(a.v[m],t)+'"')}))+'</div>'}
@@ -90,7 +90,7 @@ function stock(){const q=$('#sq').value.toLowerCase(),dm=$('#sd').value==='d',lc
  const R=D.S.filter(x=>un(x)&&(/-D$/i.test(x.sku)===dm)&&(!lc||x.loc===lc)&&(x.sku+' '+x.name).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
  $('#oK').innerHTML='<div class="card"><h3>'+(dm?'Stock Demo (-D) — unit saja':'Stock Available — unit saja')+' — '+R.length+' artikel · Qty '+R.reduce((a,x)=>a+x.q,0)+' · Rp '+rp(R.reduce((a,x)=>a+x.a,0))+'</h3>'+tb(['Artikel','Nama Produk','Group','Lokasi','Harga','Qty','Total'],R.slice(0,800).map(x=>row([x.sku,x.name,x.grp,x.loc,rp(x.price),x.q,rp(x.a)])))+'</div>'}
 function admin(){const sc=$('#as')?$('#as').value:'STORE',pr=$('#ap')?$('#ap').value:'M',c=T[sc+'|'+pr]||{};
- $('#oA').innerHTML='<div class="card"><h3>Setting Target</h3><div class="f"><select id="as" onchange="admin()"><option value="STORE">TOKO</option>'+D.staff.filter(s=>s.st!=='Admin').map(s=>`<option value="${s.nik}">${s.name}</option>`).join('')+'</select><select id="ap" onchange="admin()"><option value="D">Harian</option><option value="W">Mingguan</option><option value="M">Bulanan</option></select></div>'+
+ $('#oA').innerHTML='<div class="card"><h3>Setting Target</h3><div class="f"><select id="as" onchange="admin()"><option value="STORE">TOKO</option>'+D.staff.map(s=>`<option value="${s.nik}">${s.name}</option>`).join('')+'</select><select id="ap" onchange="admin()"><option value="D">Harian</option><option value="W">Mingguan</option><option value="M">Bulanan</option></select></div>'+
  tb(['Metrik','Target'],MET.map(m=>row([m+(m==='Amount'||m==='Accy'?' (Rp)':' (unit)'),`<input class="ti" data-m="${m}" type="number" value="${c[m]||''}">`])))+'<p><button class="p" onclick="saveT()">Simpan Target</button> <span id="am"></span></p></div><div class="card"><h3>Nama Staff</h3>'+tb(['NIK','Nama'],D.staff.map(x=>row([x.nik,`<input class="ni" data-n="${x.nik}" value="${x.name}">`])))+'<p><button class="p" onclick="saveN()">Simpan Nama</button> <span id="an"></span></p></div';
  $('#as').value=sc;$('#ap').value=pr}
 async function post(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,token:tok})});return r.json()}
@@ -98,7 +98,7 @@ async function saveT(){const k=$('#as').value+'|'+$('#ap').value,o={};document.q
 async function saveN(){const o={};document.querySelectorAll('.ni').forEach(i=>o[i.dataset.n]=i.value.trim());const r=await post({a:'saveN',names:o});$('#an').textContent=r.ok?'✔ Tersimpan':r.msg;if(r.ok)load()}
 async function load(){$('#st').textContent='Memuat...';try{const R=await(await fetch(API)).json();parse(R);T=R.targets||{};D.staff.forEach(x=>x.name=(R.names||{})[x.nik]||x.name);
   const ms=[...new Set(D.L.map(l=>l.ym))].sort().reverse(),sv=[$('#fm').value,$('#fs').value];
-  $('#fm').innerHTML=ms.map(m=>`<option>${m}</option>`).join('');$('#fs').innerHTML='<option value="">Semua staff</option>'+D.staff.filter(s=>s.st!=='Admin').map(s=>`<option value="${s.nik}">${s.name}</option>`).join('');
+  $('#fm').innerHTML=ms.map(m=>`<option>${m}</option>`).join('');$('#fs').innerHTML='<option value="">Semua staff</option>'+D.staff.map(s=>`<option value="${s.nik}">${s.name}</option>`).join('');
   if(sv[0])$('#fm').value=sv[0];$('#fs').value=sv[1]||'';
   $('#fl').innerHTML='<option value="">Semua LOB</option>'+[...LOBS,'Accy','Telkomsel','XL','Indosat','Qoala'].map(m=>`<option>${m}</option>`).join('');
   $('#ml').innerHTML='<option>All</option>'+[...LOBS,'Aksesoris'].map(m=>`<option value="${m}">${m==='Mac'?'MacBook':m}</option>`).join('');
