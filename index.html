@@ -20,7 +20,7 @@ dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dial
 <header><h1>📊 Dashboard Store</h1><span id="st" class="m"></span>
 <button id="tS" class="on">Penjualan</button><button id="tM">Merchandise</button><button id="tK">Stock</button><button id="tA" class="hide">Admin</button>
 <button class="p" id="run">⟳ Run / Sync</button><span id="me" class="m"></span><button id="lo2">Keluar</button></header>
-<div id="lo"><div class="card"><h3 style="font-size:18px">📊 Dashboard Store</h3><p class="m">Pilih nama, lalu masukkan NIK sebagai password</p><select id="ln"></select><input id="lp" type="password" placeholder="NIK" inputmode="numeric"><button class="p" id="lb">Masuk</button><button id="lr">⟳ Muat ulang data</button><div id="ls" class="m">Memuat data...</div><div id="lm" class="m"></div></div></div>
+<div id="lo"><div class="card"><h3 style="font-size:18px">📊 Dashboard Store</h3><p class="m">Pilih nama, lalu masukkan NIK sebagai password</p><select id="ln"></select><input id="lp" type="password" placeholder="NIK" inputmode="numeric"><button class="p" id="lb">Masuk</button><button id="lr">⟳ Muat ulang data</button><input id="lu" placeholder="Tempel URL Web App (…/exec)"><button id="lsv">Simpan URL</button><div id="ls" class="m">Memuat data...</div><div id="lm" class="m"></div></div></div>
 <main>
 <section id="vS"><div class="f"><select id="fm"></select><select id="fw"><option value="all">Semua minggu (bulanan)</option><option>W1</option><option>W2</option><option>W3</option><option>W4</option></select>
 <select id="fs"></select><select id="fl"><option value="">Semua LOB</option></select><select id="ft"><option value="">Semua tipe</option></select></div><div id="oS"></div></section>
@@ -30,7 +30,7 @@ dialog{border-radius:28px;color:var(--t);padding:22px;width:min(340px,90vw)}dial
 </main>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxwQWP8yRh96Yi6ECOXqk7yTOuQDPE6WhN52KJhyeLtkLRWriqqpWJc33MAawtLWzjh/exec';
+const API=localStorage.api||'GANTI_DENGAN_URL_WEB_APP';
 const MET=['Amount','iPhone','iPad','Apple Watch','Mac','AirPods','Accy','Telkomsel','XL','Indosat','Qoala'],LOBS=MET.slice(1,6);
 const $=s=>document.querySelector(s),rp=x=>Math.round(x||0).toLocaleString('id-ID'),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
 let D={L:[],M:[],S:[],staff:[]},T={},tok='';
@@ -110,7 +110,7 @@ $('#fl').onchange=()=>{const lb=$('#fl').value;$('#ft').innerHTML='<option value
 $('#run').onclick=load;
 function enter(u){$('#lo').classList.add('hide');$('#me').textContent='👤 '+u.name+(u.st==='Admin'?' (Admin)':'');if(u.st==='Admin'){$('#tA').classList.remove('hide');admin()}else $('#tA').classList.add('hide');tab('S')}
 function lobby(){const v=$('#ln').value;$('#ln').innerHTML=D.staff.map(s=>`<option value="${s.nik}">${s.name}${s.st==='Admin'?' (Admin)':''}</option>`).join('');if(v)$('#ln').value=v}
-$('#lr').onclick=()=>{$('#ls').textContent='Memuat data...';load()};
+$('#lsv').onclick=()=>{localStorage.api=$('#lu').value.trim();location.reload()};$('#lr').onclick=()=>{$('#ls').textContent='Memuat data...';load()};
 $('#lb').onclick=async()=>{const u=D.staff.find(s=>s.nik===$('#ln').value),p=$('#lp').value.trim();$('#lm').textContent='';
  if(!u||p!==u.nik){$('#lm').textContent='NIK salah';return}
  if(u.st==='Admin'){const r=await(await fetch(API,{method:'POST',body:JSON.stringify({a:'login',nik:u.nik,pw:p})})).json();if(!r.ok){$('#lm').textContent=r.msg;return}tok=r.token}
